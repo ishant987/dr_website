@@ -23,8 +23,8 @@ export default function ResearchPage({ onNavigate }: ResearchPageProps) {
         {RESEARCH_PUBLICATIONS.map((paper) => (
           <article key={paper.title} className="rounded-[24px] border border-slate-100 bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)]">
             <div className="flex items-start gap-4">
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#edf4ff] text-[#1750d1]">
-                <FileText className="h-6 w-6" />
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#edf4ff] text-[#1750d1]">
+                <FileText className="h-5 w-5" />
               </div>
               <div>
                 <h2 className="text-[22px] font-semibold tracking-[-0.03em] text-[#172554]">{paper.title}</h2>
