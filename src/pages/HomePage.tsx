@@ -94,7 +94,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
     <main className="bg-[#f7f9ff] text-slate-800">
       <section id="home" className="relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(56,123,255,0.18),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(99,102,241,0.12),transparent_24%),linear-gradient(180deg,#ffffff_0%,#f7f9ff_100%)]" />
-        <div className="relative mx-auto max-w-[1440px] px-4 pb-12 pt-10 sm:px-6 lg:pb-16 lg:pt-16">
+        <div className="relative mx-auto max-w-[1440px] px-4 pb-12 pt-6 sm:px-6 lg:pb-16 lg:pt-10">
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="max-w-[640px]">
               <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#3450a5]">Expert care. Lasting results.</p>
@@ -122,7 +122,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                 {stats.map(({ value, label, icon: Icon }) => (
                   <div key={label} className="flex items-center gap-3 rounded-2xl px-2 py-1">
                     <div className="grid h-10 w-10 place-items-center rounded-full bg-[#eef4ff] text-[#2550b5]">
-                      <Icon className="h-5 w-5" />
+                      <Icon className="h-15 w-5" />
                     </div>
                     <div>
                       <div className="text-[18px] font-bold text-[#18306f]">{value}</div>
@@ -134,55 +134,52 @@ export default function HomePage({ onNavigate }: HomePageProps) {
             </div>
 
             <div className="relative">
-              <div className="absolute left-1/2 top-10 h-[430px] w-[430px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(95,146,255,0.34)_0%,rgba(95,146,255,0.14)_40%,rgba(95,146,255,0)_72%)] blur-[2px]" />
-              <button
-                onClick={() => onNavigate('/appointment')}
-                className="absolute right-4 top-4 z-20 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#1750d1] shadow-lg"
-              >
-                Book Appointment
-              </button>
+              <div className="absolute left-1/2 top-8 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(95,146,255,0.30)_0%,rgba(95,146,255,0.14)_38%,rgba(95,146,255,0)_74%)] blur-[2px]" />
 
-              <div className="relative mx-auto h-[540px] max-w-[540px]">
-                <div className="absolute inset-0 rotate-[-14deg] rounded-[48px] bg-[linear-gradient(135deg,#dbe7ff_0%,#c9d9ff_48%,#b9cfff_100%)] opacity-90 shadow-[0_24px_80px_rgba(59,130,246,0.18)]" />
+              <div className="relative mx-auto h-[560px] max-w-[620px]">
+                <div className="absolute inset-8 rounded-[54px] bg-[linear-gradient(145deg,rgba(219,231,255,0.95)_0%,rgba(196,214,255,0.92)_48%,rgba(177,199,255,0.92)_100%)] shadow-[0_28px_90px_rgba(59,130,246,0.18)]" />
+                <div className="absolute inset-8 rounded-[54px] bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.26),transparent_55%)]" />
+                <div className="absolute inset-x-14 top-16 bottom-14 rounded-[42px] bg-white/12 backdrop-blur-[1px]" />
                 <button
                   onClick={() => onNavigate('/about-us')}
-                  className="absolute left-[10%] top-[28%] grid h-16 w-16 place-items-center rounded-full bg-white text-[#2550b5] shadow-xl shadow-white/30"
+                  className="absolute left-[11%] top-[29%] grid h-[60px] w-[60px] place-items-center rounded-full bg-white text-[#2550b5] shadow-xl shadow-white/30"
                   aria-label="About us"
                 >
-                  <Dna className="h-8 w-8" />
+                  <Dna className="h-7 w-7" />
                 </button>
                 <button
                   onClick={() => onNavigate('/resources')}
-                  className="absolute right-[10%] top-[24%] grid h-16 w-16 place-items-center rounded-full bg-white text-[#2550b5] shadow-xl shadow-white/30"
+                  className="absolute right-[11%] top-[24%] grid h-[60px] w-[60px] place-items-center rounded-full bg-white text-[#2550b5] shadow-xl shadow-white/30"
                   aria-label="Resources"
                 >
-                  <Activity className="h-8 w-8" />
+                  <Activity className="h-7 w-7" />
                 </button>
                 <button
                   onClick={() => onNavigate('/treatments')}
-                  className="absolute left-[6%] bottom-[24%] grid h-16 w-16 place-items-center rounded-full bg-white text-[#2550b5] shadow-xl shadow-white/30"
+                  className="absolute left-[8%] bottom-[22%] grid h-[60px] w-[60px] place-items-center rounded-full bg-white text-[#2550b5] shadow-xl shadow-white/30"
                   aria-label="Treatments"
                 >
-                  <ClipboardList className="h-8 w-8" />
+                  <ClipboardList className="h-7 w-7" />
                 </button>
                 <button
                   onClick={() => onNavigate('/research')}
-                  className="absolute right-[5%] bottom-[30%] grid h-16 w-16 place-items-center rounded-full bg-white text-[#2550b5] shadow-xl shadow-white/30"
+                  className="absolute right-[7%] bottom-[28%] grid h-[60px] w-[60px] place-items-center rounded-full bg-white text-[#2550b5] shadow-xl shadow-white/30"
                   aria-label="Research"
                 >
-                  <Users className="h-8 w-8" />
+                  <Users className="h-7 w-7" />
                 </button>
                 <button
                   onClick={() => onNavigate('/about-us')}
-                  className="absolute inset-x-0 bottom-0 mx-auto block h-[510px] w-auto"
+                  className="absolute inset-x-12 top-8 bottom-8 flex items-end justify-center overflow-hidden rounded-[42px]"
                   aria-label="Doctor profile"
                 >
                   <img
                     src={doctorPortrait}
                     alt="Dr. Anirban Majumdar"
-                    className="h-[510px] w-auto object-contain drop-shadow-[0_24px_48px_rgba(15,23,42,0.28)]"
+                    className="h-full max-h-full w-auto max-w-full scale-[1.12] object-contain object-bottom drop-shadow-[0_28px_60px_rgba(15,23,42,0.26)]"
                   />
                 </button>
+                <div className="absolute inset-x-14 bottom-4 h-20 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.45)_0%,rgba(255,255,255,0)_72%)] blur-xl" />
               </div>
             </div>
           </div>
