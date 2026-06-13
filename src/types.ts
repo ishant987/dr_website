@@ -1,5 +1,11 @@
 export type AppRoute =
   | '/'
+  | '/about-us'
+  | '/treatments'
+  | '/research'
+  | '/resources'
+  | '/contact-us'
+  | '/appointment'
   | '/about-clinic'
   | '/dr-anirban-majumder'
   | '/services'

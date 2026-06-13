@@ -1,112 +1,97 @@
-import { useState, useEffect } from 'react';
-import { AppRoute } from './types';
-import Header from './components/Header';
-import Footer from './components/Footer';
+import { useEffect, useState } from 'react';
+import SiteHeader from './components/SiteHeader';
+import SiteFooter from './components/SiteFooter';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import TreatmentsPage from './pages/TreatmentsPage';
+import ResearchPage from './pages/ResearchPage';
+import ResourcesPage from './pages/ResourcesPage';
+import ContactPage from './pages/ContactPage';
+import AppointmentPage from './pages/AppointmentPage';
+import type { AppRoute } from './types';
 
-// Page imports
-import Home from './pages/Home';
-import AboutClinic from './pages/AboutClinic';
-import DoctorProfile from './pages/DoctorProfile';
-import ServicesOverview from './pages/ServicesOverview';
-import DiabetesCare from './pages/DiabetesCare';
-import ThyroidCare from './pages/ThyroidCare';
-import ObesityCare from './pages/ObesityCare';
-import HormoneDisorders from './pages/HormoneDisorders';
-import DsmeCamp from './pages/DsmeCamp';
-import Courses from './pages/Courses';
-import ResearchPublications from './pages/ResearchPublications';
-import Contact from './pages/Contact';
+const validRoutes: AppRoute[] = [
+  '/',
+  '/about-us',
+  '/treatments',
+  '/research',
+  '/resources',
+  '/contact-us',
+  '/appointment',
+  '/about-clinic',
+  '/dr-anirban-majumder',
+  '/services',
+  '/services/diabetes',
+  '/services/thyroid',
+  '/services/obesity',
+  '/services/hormone-disorders',
+  '/programmes/dsme-camp',
+  '/courses',
+  '/research-publications',
+  '/contact'
+];
+
+function getRouteFromHash(): AppRoute {
+  const hash = window.location.hash.replace(/^#/, '').split('?')[0] || '/';
+  return validRoutes.includes(hash as AppRoute) ? (hash as AppRoute) : '/';
+}
 
 export default function App() {
-  const [currentRoute, setCurrentRoute] = useState<AppRoute>('/');
-
-  // Route match validator
-  const getRouteFromHash = (): AppRoute => {
-    const rawHash = window.location.hash.split('?')[0]; // discard query strings
-    const hash = rawHash.replace('#', '') || '/';
-    
-    const validRoutes: AppRoute[] = [
-      '/',
-      '/about-clinic',
-      '/dr-anirban-majumder',
-      '/services',
-      '/services/diabetes',
-      '/services/thyroid',
-      '/services/obesity',
-      '/services/hormone-disorders',
-      '/programmes/dsme-camp',
-      '/courses',
-      '/research-publications',
-      '/contact'
-    ];
-
-    if (validRoutes.includes(hash as AppRoute)) {
-      return hash as AppRoute;
-    }
-    return '/';
-  };
+  const [currentRoute, setCurrentRoute] = useState<AppRoute>(() => getRouteFromHash());
 
   useEffect(() => {
-    // Sync initial load
-    setCurrentRoute(getRouteFromHash());
-
     const handleHashChange = () => {
       setCurrentRoute(getRouteFromHash());
+      window.scrollTo({ top: 0, behavior: 'auto' });
     };
 
     window.addEventListener('hashchange', handleHashChange);
-    return () => {
-      window.removeEventListener('hashchange', handleHashChange);
-    };
+    return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const navigateTo = (route: AppRoute) => {
+  const onNavigate = (route: AppRoute) => {
     window.location.hash = route === '/' ? '#/' : `#${route}`;
     setCurrentRoute(route);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Render Page Content based on active state route
   const renderPage = () => {
     switch (currentRoute) {
       case '/':
-        return <Home onNavigate={navigateTo} />;
+        return <HomePage onNavigate={onNavigate} />;
+      case '/about-us':
       case '/about-clinic':
-        return <AboutClinic onNavigate={navigateTo} />;
       case '/dr-anirban-majumder':
-        return <DoctorProfile onNavigate={navigateTo} />;
+        return <AboutPage onNavigate={onNavigate} />;
+      case '/treatments':
       case '/services':
-        return <ServicesOverview onNavigate={navigateTo} />;
       case '/services/diabetes':
-        return <DiabetesCare onNavigate={navigateTo} />;
       case '/services/thyroid':
-        return <ThyroidCare onNavigate={navigateTo} />;
       case '/services/obesity':
-        return <ObesityCare onNavigate={navigateTo} />;
       case '/services/hormone-disorders':
-        return <HormoneDisorders onNavigate={navigateTo} />;
-      case '/programmes/dsme-camp':
-        return <DsmeCamp onNavigate={navigateTo} />;
-      case '/courses':
-        return <Courses onNavigate={navigateTo} />;
+        return <TreatmentsPage onNavigate={onNavigate} currentRoute={currentRoute} />;
+      case '/research':
       case '/research-publications':
-        return <ResearchPublications onNavigate={navigateTo} />;
+        return <ResearchPage onNavigate={onNavigate} />;
+      case '/resources':
+      case '/programmes/dsme-camp':
+      case '/courses':
+        return <ResourcesPage onNavigate={onNavigate} />;
+      case '/contact-us':
       case '/contact':
-        return <Contact onNavigate={navigateTo} />;
+        return <ContactPage onNavigate={onNavigate} />;
+      case '/appointment':
+        return <AppointmentPage onNavigate={onNavigate} />;
       default:
-        return <Home onNavigate={navigateTo} />;
+        return <HomePage onNavigate={onNavigate} />;
     }
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#030014] text-slate-200 transition-colors duration-200 bg-grid-premium">
-      <Header currentRoute={currentRoute} onNavigate={navigateTo} />
-      
-      {/* Dynamic page placeholder */}
-      <main className="flex-grow">
-        {renderPage()}
-      </main>
-
-      <Footer onNavigate={navigateTo} />
+    <div className="min-h-screen bg-[#f7f9ff] text-slate-800">
+      <SiteHeader currentRoute={currentRoute} onNavigate={onNavigate} />
+      <main>{renderPage()}</main>
+      <SiteFooter onNavigate={onNavigate} />
     </div>
   );
 }
