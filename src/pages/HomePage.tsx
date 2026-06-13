@@ -296,8 +296,8 @@ export default function HomePage({ onNavigate }: HomePageProps) {
                 Read More <ArrowRight className="ml-1 inline-block h-4 w-4" />
               </span>
               <div className="absolute right-0 top-1/2 -translate-y-1/2 opacity-95">
-                <div className="grid h-20 w-20 place-items-center rounded-full bg-white/70 text-[#2f63d5] shadow-lg backdrop-blur">
-                  <Icon className="h-9 w-9" />
+                <div className="grid h-16 w-16 place-items-center rounded-full bg-white/70 text-[#2f63d5] shadow-lg backdrop-blur">
+                  <Icon className="h-7 w-7" />
                 </div>
               </div>
             </button>
